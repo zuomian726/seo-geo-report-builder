@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-06-18T00:00:00Z",
+  "timezone": "UTC",
+  "readiness": 82,
+  "scores": {
+    "endpoint": 100,
+    "asset": 76,
+    "crawler": 68
+  },
+  "gsc": {
+    "date_range": {
+      "start": "2026-06-01",
+      "end": "2026-06-16"
+    },
+    "totals": {
+      "clicks": 42,
+      "impressions": 3800,
+      "ctr": 0.011,
+      "position": 18.4
+    },
+    "queries": [
+      {"query": "tiktok shop agency", "clicks": 8, "impressions": 680, "position": 12.6},
+      {"query": "tiktok marketing agency", "clicks": 6, "impressions": 540, "position": 15.2},
+      {"query": "ai search optimization", "clicks": 3, "impressions": 320, "position": 19.8}
+    ],
+    "pages": [
+      {"page": "https://example.com/solutions/tiktok-shop-agency", "path": "/solutions/tiktok-shop-agency", "clicks": 9, "impressions": 720, "position": 13.1},
+      {"page": "https://example.com/answers", "path": "/answers", "clicks": 4, "impressions": 410, "position": 16.9}
+    ],
+    "opportunities": [
+      {"query": "tiktok shop agency", "page": "https://example.com/solutions/tiktok-shop-agency", "path": "/solutions/tiktok-shop-agency", "impressions": 680, "position": 12.6},
+      {"query": "ai search optimization", "page": "https://example.com/answers", "path": "/answers", "impressions": 320, "position": 19.8}
+    ]
+  },
+  "log": {
+    "seo_24h": 146,
+    "geo_24h": 92,
+    "googlebot_24h": 88,
+    "ai_entry_24h": 18,
+    "families": [
+      {"family": "Googlebot", "description": "Google search crawler", "requests": 88, "share": 100},
+      {"family": "OpenAI", "description": "AI / answer-engine crawler", "requests": 54, "share": 61},
+      {"family": "Claude", "description": "AI crawler", "requests": 27, "share": 31},
+      {"family": "Bingbot", "description": "Microsoft search crawler", "requests": 18, "share": 20}
+    ],
+    "top_urls": [
+      {"path": "/", "requests": 64, "ok": 64, "errors": 0},
+      {"path": "/sitemap.xml", "requests": 21, "ok": 21, "errors": 0},
+      {"path": "/answers", "requests": 18, "ok": 18, "errors": 0}
+    ]
+  },
+  "assets": {
+    "main_urls": 248,
+    "hub_urls": 36,
+    "image_urls": 190
+  },
+  "maintenance": {
+    "checks": [
+      {"path": "/robots.txt", "status": 200, "ok": true, "bytes": 420},
+      {"path": "/sitemap.xml", "status": 200, "ok": true, "bytes": 82000},
+      {"path": "/llms.txt", "status": 200, "ok": true, "bytes": 7600},
+      {"path": "/", "status": 200, "ok": true, "bytes": 42000}
+    ]
+  },
+  "analysis": {
+    "zh": {
+      "headline": "抓取基础健康，下一步应优先提升高曝光页面的点击率与商业转化。",
+      "observations": ["Google 和 AI crawler 都能访问核心资产。", "部分关键词已有曝光但 CTR 偏低。"],
+      "actions": ["优化排名 5-20 位页面的标题和摘要。", "把高抓取新闻或答案页导向商业页面。"],
+      "experiments": ["每周测试 5 个 AI 提问，看是否能引用目标页面。", "对核心页做 FAQ / schema / 内链实验。"],
+      "alerts": ["不要把 AI crawler 访问等同于 AI 答案引用。", "Search Console 最新日期可能回填。"]
+    },
+    "en": {
+      "headline": "Crawl foundations are healthy; prioritize CTR and commercial conversion on pages with impressions.",
+      "observations": ["Google and AI crawlers can reach core assets.", "Some queries have impressions but weak CTR."],
+      "actions": ["Improve titles and snippets for pages ranking 5-20.", "Route highly crawled articles or answer pages toward commercial pages."],
+      "experiments": ["Test 5 AI prompts weekly to see whether target pages are cited.", "Experiment with FAQ, schema, and internal links on core pages."],
+      "alerts": ["Do not equate AI crawler visits with answer-engine citations.", "Search Console's newest dates can still backfill."]
+    }
+  },
+  "trend_points": {
+    "seo": "36,166 130,120 224,140 318,90 412,110 506,76 604,68",
+    "geo": "36,188 130,170 224,160 318,118 412,132 506,96 604,104"
+  },
+  "data_sources": [
+    {"name": "Search Console", "status": "connected", "note": "Use for query, page, country, device, and date performance."},
+    {"name": "Access logs", "status": "available", "note": "Use for crawler family, top URL, and crawl issue signals."},
+    {"name": "AI inclusion", "status": "directional", "note": "Crawler hits and manual prompt tests are useful signals, not guaranteed citation proof."}
+  ]
+}

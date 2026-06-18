@@ -1,0 +1,7 @@
+interface:
+  display_name: "SEO GEO Report Builder"
+  short_description: "Build reusable SEO + GEO dashboards"
+  brand_color: "#1664FF"
+  default_prompt: "Use $seo-geo-report-builder to build a reusable Python SEO + GEO monitoring dashboard."
+policy:
+  allow_implicit_invocation: true

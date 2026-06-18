@@ -1,0 +1,308 @@
+{% set zh = lang == "zh" %}
+{% set labels = {
+  "zh": {
+    "title": "SEO + GEO 可视化监控",
+    "subtitle": "用搜索、AI crawler、sitemap、llms.txt 和健康检查信号判断网站可发现性。",
+    "note": "说明",
+    "noteText": "Google Search Console 通常延迟 2-3 天；AI/GEO 没有统一官方后台，本页用 crawler、sitemap、索引抽样和人工测试信号交叉判断。",
+    "updated": "更新时间",
+    "refresh": "刷新",
+    "readiness": "综合就绪分",
+    "clicks": "Google 点击",
+    "impressions": "Google 曝光",
+    "seoBots": "SEO crawler 24小时",
+    "geoBots": "AI/GEO crawler 24小时",
+    "assets": "可抓取资产",
+    "strategy": "AI 分析结果与策略调整",
+    "observations": "关键观察",
+    "actions": "下一步动作",
+    "experiments": "测试计划",
+    "alerts": "风险提醒",
+    "gsc": "Google Search Console 表现",
+    "queries": "曝光关键词",
+    "pages": "有曝光页面",
+    "opportunities": "关键词机会",
+    "crawlerTrend": "Crawler 趋势",
+    "crawlerFamilies": "Crawler 来源",
+    "topCrawled": "最常被抓取 URL",
+    "crawlIssues": "抓取问题",
+    "sitemaps": "Sitemap 资产",
+    "health": "端点健康",
+    "sources": "数据源说明",
+    "noData": "暂无数据"
+  },
+  "en": {
+    "title": "SEO + GEO Monitoring",
+    "subtitle": "Track discoverability with search, AI crawlers, sitemaps, llms.txt, and health checks.",
+    "note": "Note",
+    "noteText": "Google Search Console usually lags by 2-3 days. AI/GEO has no single official dashboard, so this page triangulates crawler, sitemap, index-sample, and manual test signals.",
+    "updated": "Updated",
+    "refresh": "Refresh",
+    "readiness": "Readiness score",
+    "clicks": "Google clicks",
+    "impressions": "Google impressions",
+    "seoBots": "SEO crawlers, 24h",
+    "geoBots": "AI/GEO crawlers, 24h",
+    "assets": "Crawlable assets",
+    "strategy": "AI analysis and strategy",
+    "observations": "Observations",
+    "actions": "Next actions",
+    "experiments": "Experiments",
+    "alerts": "Alerts",
+    "gsc": "Google Search Console performance",
+    "queries": "Search queries",
+    "pages": "Pages with impressions",
+    "opportunities": "Keyword opportunities",
+    "crawlerTrend": "Crawler trend",
+    "crawlerFamilies": "Crawler families",
+    "topCrawled": "Top crawled URLs",
+    "crawlIssues": "Crawl issues",
+    "sitemaps": "Sitemap assets",
+    "health": "Endpoint health",
+    "sources": "Data source notes",
+    "noData": "No data yet"
+  }
+} %}
+{% set t = labels[lang] %}
+{% set gsc = report.get("gsc", {}) %}
+{% set log = report.get("log", {}) %}
+{% set assets = report.get("assets", {}) %}
+{% set maintenance = report.get("maintenance", {}) %}
+{% set analysis = report.get("analysis", {}).get(lang, {}) %}
+<!doctype html>
+<html lang="{{ 'zh-CN' if zh else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ t.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='geo_report.css') }}">
+</head>
+<body>
+<main class="geo-shell">
+  <div class="geo-orb one"></div>
+  <div class="geo-orb two"></div>
+
+  <header class="geo-header">
+    <a class="geo-brand" href="#" aria-label="Dashboard home">
+      <span class="geo-brand-mark">G</span>
+      <strong>SEO GEO</strong>
+    </a>
+    <div>
+      <h1>{{ t.title }}</h1>
+      <p>{{ t.subtitle }}</p>
+    </div>
+    <nav class="geo-actions" aria-label="Report actions">
+      <span>{{ t.updated }} {{ report.get("generated_at", "-") }}</span>
+      <button type="button" data-refresh>{{ t.refresh }}</button>
+      <a class="{{ 'is-active' if zh else '' }}" href="?lang=zh">中文</a>
+      <a class="{{ 'is-active' if not zh else '' }}" href="?lang=en">EN</a>
+    </nav>
+  </header>
+
+  <section class="geo-note">
+    <strong>{{ t.note }}:</strong>
+    <span>{{ t.noteText }}</span>
+  </section>
+
+  <section class="geo-kpis" aria-label="Top metrics">
+    <article class="geo-kpi primary">
+      <span>{{ t.readiness }}</span>
+      <strong data-count>{{ report.get("readiness", 0) }}</strong>
+      <p>Endpoint {{ report.get("scores", {}).get("endpoint", 0) }} · Asset {{ report.get("scores", {}).get("asset", 0) }} · Crawler {{ report.get("scores", {}).get("crawler", 0) }}</p>
+    </article>
+    <article class="geo-kpi">
+      <span>{{ t.clicks }}</span>
+      <strong data-count>{{ gsc.get("totals", {}).get("clicks", 0) }}</strong>
+      <p>{{ gsc.get("date_range", {}).get("start", "-") }} - {{ gsc.get("date_range", {}).get("end", "-") }}</p>
+    </article>
+    <article class="geo-kpi">
+      <span>{{ t.impressions }}</span>
+      <strong data-count>{{ gsc.get("totals", {}).get("impressions", 0) }}</strong>
+      <p>CTR {{ "%.2f"|format((gsc.get("totals", {}).get("ctr", 0) * 100)) }}% · Avg {{ "%.1f"|format(gsc.get("totals", {}).get("position", 0)) }}</p>
+    </article>
+    <article class="geo-kpi">
+      <span>{{ t.seoBots }}</span>
+      <strong data-count>{{ log.get("seo_24h", 0) }}</strong>
+      <p>Googlebot {{ log.get("googlebot_24h", 0) }}</p>
+    </article>
+    <article class="geo-kpi">
+      <span>{{ t.geoBots }}</span>
+      <strong data-count>{{ log.get("geo_24h", 0) }}</strong>
+      <p>AI entry {{ log.get("ai_entry_24h", 0) }}</p>
+    </article>
+    <article class="geo-kpi">
+      <span>{{ t.assets }}</span>
+      <strong data-count>{{ assets.get("main_urls", 0) }}</strong>
+      <p>{{ assets.get("hub_urls", 0) }} hubs · {{ assets.get("image_urls", 0) }} images</p>
+    </article>
+  </section>
+
+  <section class="geo-panel wide ai">
+    <div class="geo-panel-head">
+      <span>{{ t.strategy }}</span>
+      <h2>{{ analysis.get("headline", "Review crawler signals and prioritize high-intent pages.") }}</h2>
+    </div>
+    <div class="geo-ai-grid">
+      {% for key in ["observations", "actions", "experiments", "alerts"] %}
+      <div>
+        <strong>{{ t[key] }}</strong>
+        <ol>
+          {% for item in analysis.get(key, []) %}
+          <li>{{ item }}</li>
+          {% else %}
+          <li>{{ t.noData }}</li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="geo-grid">
+    <article class="geo-panel gsc">
+      <div class="geo-panel-head">
+        <span>Search</span>
+        <h2>{{ t.gsc }}</h2>
+      </div>
+      <div class="geo-mini-metrics">
+        <div><span>Clicks</span><strong>{{ gsc.get("totals", {}).get("clicks", 0) }}</strong></div>
+        <div><span>Impressions</span><strong>{{ gsc.get("totals", {}).get("impressions", 0) }}</strong></div>
+        <div><span>CTR</span><strong>{{ "%.2f"|format((gsc.get("totals", {}).get("ctr", 0) * 100)) }}%</strong></div>
+        <div><span>Avg position</span><strong>{{ "%.1f"|format(gsc.get("totals", {}).get("position", 0)) }}</strong></div>
+      </div>
+      <div class="geo-table-split">
+        <div>
+          <h3>{{ t.queries }}</h3>
+          <table>
+            <thead><tr><th>Query</th><th>Clicks</th><th>Impr.</th><th>Pos.</th></tr></thead>
+            <tbody>
+            {% for row in gsc.get("queries", [])[:8] %}
+            <tr><td>{{ row.get("query", "-") }}</td><td>{{ row.get("clicks", 0) }}</td><td>{{ row.get("impressions", 0) }}</td><td>{{ "%.1f"|format(row.get("position", 0)) }}</td></tr>
+            {% else %}
+            <tr><td colspan="4">{{ t.noData }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>{{ t.pages }}</h3>
+          <table>
+            <thead><tr><th>Page</th><th>Clicks</th><th>Impr.</th><th>Pos.</th></tr></thead>
+            <tbody>
+            {% for row in gsc.get("pages", [])[:8] %}
+            <tr><td><a href="{{ row.get('page', '#') }}">{{ row.get("path", row.get("page", "-")) }}</a></td><td>{{ row.get("clicks", 0) }}</td><td>{{ row.get("impressions", 0) }}</td><td>{{ "%.1f"|format(row.get("position", 0)) }}</td></tr>
+            {% else %}
+            <tr><td colspan="4">{{ t.noData }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="geo-panel">
+      <div class="geo-panel-head">
+        <span>{{ t.opportunities }}</span>
+        <h2>{{ "Prioritize pages with impressions and weak CTR" if not zh else "优先处理有曝光但点击弱的页面" }}</h2>
+      </div>
+      <div class="geo-opps">
+        {% for row in gsc.get("opportunities", [])[:8] %}
+        <div>
+          <strong>{{ row.get("query", "-") }}</strong>
+          <span>{{ row.get("path", row.get("page", "-")) }}</span>
+          <em>{{ row.get("impressions", 0) }} impr. · pos {{ "%.1f"|format(row.get("position", 0)) }}</em>
+        </div>
+        {% else %}
+        <p>{{ t.noData }}</p>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="geo-panel wide">
+      <div class="geo-panel-head">
+        <span>{{ t.crawlerTrend }}</span>
+        <h2>SEO vs AI/GEO discovery</h2>
+      </div>
+      <svg class="geo-chart" viewBox="0 0 640 220" role="img" aria-label="Crawler trend">
+        <defs>
+          <linearGradient id="seoLine" x1="0" x2="1"><stop offset="0" stop-color="#66e9ff"/><stop offset="1" stop-color="#1664ff"/></linearGradient>
+          <linearGradient id="geoLine" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#00d4df"/></linearGradient>
+        </defs>
+        {% for i in range(5) %}<line x1="36" y1="{{ 48 + i * 35 }}" x2="604" y2="{{ 48 + i * 35 }}"></line>{% endfor %}
+        <polyline class="seo" points="{{ report.get('trend_points', {}).get('seo', '') }}"></polyline>
+        <polyline class="geo" points="{{ report.get('trend_points', {}).get('geo', '') }}"></polyline>
+      </svg>
+    </article>
+
+    <article class="geo-panel">
+      <div class="geo-panel-head">
+        <span>{{ t.crawlerFamilies }}</span>
+        <h2>{{ "Who is reading the site" if not zh else "谁在读取网站" }}</h2>
+      </div>
+      <div class="geo-bars">
+        {% for family in log.get("families", [])[:10] %}
+        <div class="geo-bar-row">
+          <div><strong>{{ family.get("family", "-") }}</strong><span>{{ family.get("description", "") }}</span></div>
+          <em>{{ family.get("requests", 0) }}</em>
+          <i><b data-bar style="--target-width: {{ family.get('share', 0) }}%"></b></i>
+        </div>
+        {% else %}
+        <p>{{ t.noData }}</p>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="geo-panel">
+      <div class="geo-panel-head">
+        <span>{{ t.topCrawled }}</span>
+        <h2>Discovery URLs</h2>
+      </div>
+      <table>
+        <thead><tr><th>URL</th><th>Req.</th><th>OK</th><th>Issues</th></tr></thead>
+        <tbody>
+        {% for row in log.get("top_urls", [])[:8] %}
+        <tr><td>{{ row.get("path", "/") }}</td><td>{{ row.get("requests", 0) }}</td><td>{{ row.get("ok", 0) }}</td><td>{{ row.get("errors", 0) }}</td></tr>
+        {% else %}
+        <tr><td colspan="4">{{ t.noData }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </article>
+
+    <article class="geo-panel">
+      <div class="geo-panel-head">
+        <span>{{ t.health }}</span>
+        <h2>Endpoint checks</h2>
+      </div>
+      <div class="geo-health">
+        {% for check in maintenance.get("checks", [])[:10] %}
+        <div class="{{ 'ok' if check.get('ok') else 'bad' }}">
+          <span>{{ check.get("path", check.get("url", "-")) }}</span>
+          <strong>{{ check.get("status", 0) }}</strong>
+          <em>{{ check.get("bytes", 0) }} bytes</em>
+        </div>
+        {% else %}
+        <p>{{ t.noData }}</p>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="geo-panel wide">
+      <div class="geo-panel-head">
+        <span>{{ t.sources }}</span>
+        <h2>{{ "What this dashboard can and cannot prove" if not zh else "当前能证明什么，不能证明什么" }}</h2>
+      </div>
+      <div class="geo-sources">
+        {% for source in report.get("data_sources", []) %}
+        <div><span>{{ source.get("status", "") }}</span><strong>{{ source.get("name", "") }}</strong><p>{{ source.get("note", "") }}</p></div>
+        {% else %}
+        <p>{{ t.noData }}</p>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+</main>
+<script src="{{ url_for('static', path='geo_report.js') }}" defer></script>
+</body>
+</html>
